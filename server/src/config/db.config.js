@@ -1,29 +1,16 @@
-
-import "dotenv/config";
 import mongoose from "mongoose";
+import { env } from "./env.js";
 
-const connectDB = async () => {
-  try {
-    const mongoURI = process.env.MONGODB_URI;
+export async function connectDB() {
+  mongoose.set("strictQuery", true);
 
-    if (!mongoURI) {
-      throw new Error("MONGODB_URI is missing in .env file");
-    }
+  await mongoose.connect(env.MONGODB_URI, {
+    autoIndex: env.NODE_ENV !== "production"
+  });
 
-    const connection = await mongoose.connect(mongoURI, {
-      serverSelectionTimeoutMS: 10000,
-      maxPoolSize: 10,
-    });
+  console.log("MongoDB connected");
+}
 
-    console.log(
-      `MongoDB connected successfully: ${connection.connection.host}`
-    );
-
-    return connection;
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    throw error;
-  }
-};
-
-export default connectDB;
+export async function disconnectDB() {
+  await mongoose.disconnect();
+}
