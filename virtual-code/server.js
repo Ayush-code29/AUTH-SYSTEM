@@ -9,5 +9,5 @@ app.get('/',(req,res)=>{
     })
 })
 app.listen(port,(req,res)=>{
-    console.log("SERVER IS RUNNING ON ", port)
+    console.log("SERVER STARTED ON ", port)
 })
