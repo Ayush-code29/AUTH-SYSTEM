@@ -47,4 +47,4 @@ app.listen(port,(req,res)=>{
 })
 
 // without redis time taken is 206ms
-// with redis time taken is 7ms
+// Time taken during redis get is 7ms
