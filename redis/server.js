@@ -3,13 +3,14 @@ import dotenv from 'dotenv'
 import connectdb from './config/db.config.js';
 import User from './model/user.model.js';
 import Redis from 'ioredis';
+import ratelimitter  from './middlewares/ratelimit.js';
 dotenv.config()
 const app = express()
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 const port = process.env.PORT || 5000;
 
-export const redis = new Redis(process.env.REDIS_URL);
+const redis = new Redis(process.env.REDIS_URL);
 
 redis.on('connect', () => {
     console.log('Redis connected successfully!');
@@ -34,7 +35,7 @@ app.get('/get-all',async(req,res)=>{
     const user = await User.find({})
     return res.json(user)
 })
-app.get('/get-redis-db',async(req,res)=>{
+app.get('/get-redis-db', ratelimitter ,async(req,res)=>{
     const cached = await redis.get("user:all")
     if(cached){
         return res.status(200).json(JSON.parse(cached))
@@ -62,11 +63,11 @@ app.post('/verify-otp',async (req,res)=>{
     return res.status(200).json({"message":"otp verified successfully"})
     
 })
+export default redis
 
 app.listen(port,(req,res)=>{
     connectdb()
     console.log(`Server is running on port ${port}`)
 })
-
 // without redis time taken is 206ms
 // Time taken during redis get is 7ms

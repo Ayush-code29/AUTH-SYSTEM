@@ -1,7 +1,5 @@
-import Redis from "ioredis";
-import { redis } from "../server";
-
-const ratelimitter = async (req,res,next)=>{
+import redis from "../server.js";
+    const ratelimitter = async (req,res,next)=>{
     const ip = req.ip;
     const key = `rate_limit:${ip}`
     const requests = await redis.incr(key)
@@ -14,3 +12,4 @@ const ratelimitter = async (req,res,next)=>{
     next()
 
 }
+export default ratelimitter
