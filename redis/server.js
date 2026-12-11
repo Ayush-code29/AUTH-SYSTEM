@@ -9,7 +9,7 @@ app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 const port = process.env.PORT || 5000;
 
-const redis = new Redis(process.env.REDIS_URL);
+export const redis = new Redis(process.env.REDIS_URL);
 
 redis.on('connect', () => {
     console.log('Redis connected successfully!');
