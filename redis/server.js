@@ -25,7 +25,9 @@ app.get('/',(req,res)=>{
 })
 app.post('/create-user',async (req,res)=>{
     const {name,email,password} = req.body;
+    await redis.del("user:all")
     const user = await User.create({name,email,password})
+
     return res.status(200).json({"message":"User created successfully"})
 })
 app.get('/get-all',async(req,res)=>{
@@ -35,12 +37,32 @@ app.get('/get-all',async(req,res)=>{
 app.get('/get-redis-db',async(req,res)=>{
     const cached = await redis.get("user:all")
     if(cached){
-        return res.status(200).json(cached)
+        return res.status(200).json(JSON.parse(cached))
     }
     const user = await User.find({})
     await redis.set("user:all",JSON.stringify(user))
     return res.status(200).json(user)
 })
+app.post('/send-otp',async (req,res)=>{
+    const {email} = req.body;
+    const otp = Math.floor(100000+Math.random()*900000).toString()
+    await redis.set(`otp:${email}`,otp,"EX",300)
+    return res.status(200).json({otp})
+    
+})
+app.post('/verify-otp',async (req,res)=>{
+    const {email,otp} = req.body;
+    const cachedotp = await redis.get(`otp:${email}`)
+    if(!cachedotp){
+        return res.status(400).json({"message":"OTP NOT FOUND OR HAS BEEN EXPIRED"})
+    }
+    if(otp!=cachedotp){
+        return res.status(400).json({"message":"Otp is incorrect"})
+    }
+    return res.status(200).json({"message":"otp verified successfully"})
+    
+})
+
 app.listen(port,(req,res)=>{
     connectdb()
     console.log(`Server is running on port ${port}`)
