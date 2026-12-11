@@ -25,3 +25,4 @@ app.listen(port,(req,res)=>{
     connectdb()
     console.log(`Server is running on port ${port}`)
 })
+// without redis 206 ms
