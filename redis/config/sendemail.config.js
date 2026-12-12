@@ -1,4 +1,4 @@
-const sendemail = async ()=>{
+const sendemail = async (email)=>{
     await new Promise((resolve)=>{
         setTimeout(resolve,5000)
 })
