@@ -1,7 +1,9 @@
 import express from 'express'
 const app = express()
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
 const port = 3000
-app.length("/",(req,res)=>{
+app.get("/",(req,res)=>{
     res.send("App is working")
 })
 app.listen(port,(req,res)=>{
