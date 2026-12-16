@@ -7,3 +7,4 @@ const razorpayinstance = ()=>{
     key_secret:process.env.RAZORPAY_KEY_SECRET
     });
 }
+export default razorpayinstance
