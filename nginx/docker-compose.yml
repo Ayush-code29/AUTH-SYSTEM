@@ -6,3 +6,16 @@ services:
       - "8000:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+  
+  server:
+    build: .
+    ports:
+      - "5000:3000"
+  server2:
+    build: .
+    ports:
+      - "5001:3000"
+  server3:
+    build: .
+    ports:
+      - "5002:3000"
